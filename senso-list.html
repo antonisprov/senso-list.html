@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENSO LIST — Christmas Reservations</title>
+  <style>
+    :root {
+      --gold: #c9a24b;
+      --gold-light: #e7cf8e;
+      --ink: #2b261d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #141414;
+      font-family: "Georgia", "Times New Roman", serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Πάνελ ελέγχου (δεν τυπώνεται) */
+    .controls {
+      width: 100%;
+      max-width: 794px;
+      background: #1f1f1f;
+      color: #f3efe6;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      border-radius: 12px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .controls textarea {
+      width: 100%;
+      min-height: 120px;
+      background: #121212;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #18140c;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .controls label {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #ddd;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Η κάρτα A4 / Poster */
+    .sheet {
+      width: 794px;
+      min-height: 1123px;
+      position: relative;
+      overflow: hidden;
+      padding: 46px 52px 42px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 12%, rgba(231, 207, 142, 0.25), transparent 45%),
+        linear-gradient(135deg, rgba(255,255,255,0.92), rgba(244,246,248,0.95)),
+        repeating-linear-gradient(
+          -28deg,
+          rgba(180, 185, 190, 0.08) 0px,
+          rgba(180, 185, 190, 0.08) 2px,
+          transparent 2px,
+          transparent 18px
+        );
+      background-color: #f7f8f9;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      border: 2px solid rgba(201, 162, 75, 0.55);
+    }
+
+    .frame {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      border: 1.5px solid var(--gold);
+      padding: 28px 30px 24px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      height: 100px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 56px;
+      letter-spacing: 6px;
+      font-weight: 500;
+      background: linear-gradient(180deg, #e9d18a 0%, #b68b32 55%, #8a641b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 15px;
+      letter-spacing: 4px;
+      color: #6b5a36;
+      text-transform: uppercase;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 18px;
+    }
+
+    .col-head {
+      display: grid;
+      grid-template-columns: 1fr 28px 54px;
+      gap: 8px;
+      align-items: end;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--gold);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #6b5a36;
+      font-family: sans-serif;
+      font-weight: 700;
+    }
+
+    .col-head span:nth-child(2),
+    .col-head span:nth-child(3) {
+      text-align: center;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 28px 54px;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+      font-size: 17px;
+    }
+
+    .num {
+      color: #8a641b;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .box-tick {
+      width: 24px;
+      height: 24px;
+      margin: 0 auto;
+      border: 1.5px solid var(--gold);
+      background: #fff;
+    }
+
+    .box-pax {
+      width: 52px;
+      height: 24px;
+      margin: 0 auto;
+      border: 1.5px solid var(--gold);
+      background: #fff;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #6b5a36;
+      font-family: sans-serif;
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .controls { display: none; }
+      .sheet {
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <div class="controls-row">
+      <label>
+        Λογότυπο:
+        <input type="file" id="logoInput" accept="image/*" />
+      </label>
+      <button type="button" onclick="renderList()">Ενημέρωση Λίστας</button>
+      <button type="button" onclick="window.print()">Εκτύπωση / PDF</button>
+    </div>
+    <textarea id="namesInput">αλεκος
+πληκτρολόγησε ότι θέλεις¨με αγάπη Αντώνης <3 "
+Επίσης πάνω που λέει (choose file name) μπορεις να βάλεις οτι εικόνα θέλεις.
+20 ευρώ ειναι μονο ευχαριστώ
+φδς ηγα</textarea>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <div class="frame">
+      <div class="header">
+        <img id="logoImg" class="logo" src="senso-logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <h1 class="title">SENSO LIST</h1>
+        <div class="subtitle">Christmas Reservations</div>
+      </div>
+
+      <div class="columns">
+        <div>
+          <div class="col-head">
+            <span>RESERVATION</span>
+            <span>✓</span>
+            <span>ATOMA</span>
+          </div>
+          <div id="colLeft"></div>
+        </div>
+        <div>
+          <div class="col-head">
+            <span>RESERVATION</span>
+            <span>✓</span>
+            <span>ATOMA</span>
+          </div>
+          <div id="colRight"></div>
+        </div>
+      </div>
+
+      <div class="footer">SENSO CLUB • EXCLUSIVE</div>
+    </div>
+  </div>
+
+  <script>
+    function renderList() {
+      const raw = document.getElementById("namesInput").value
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const mid = Math.ceil(raw.length / 2);
+      const left = raw.slice(0, mid);
+      const right = raw.slice(mid);
+
+      const buildCol = (items, startIndex) => items.map((name, i) => `
+        <div class="row">
+          <div><span class="num">${startIndex + i}.</span>${escapeHtml(name)}</div>
+          <div class="box-tick"></div>
+          <div class="box-pax"></div>
+        </div>
+      `).join("");
+
+      document.getElementById("colLeft").innerHTML = buildCol(left, 1);
+      document.getElementById("colRight").innerHTML = buildCol(right, mid + 1);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.getElementById("logoInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = document.getElementById("logoImg");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
