@@ -215,7 +215,22 @@
         page-break-inside: avoid;
       }
     }
-  </style>
+      @media (max-width: 768px) {
+    body {
+      padding: 12px;
+      overflow-x: hidden;
+    }
+    .controls,
+    .sheet,
+    .page,
+    .card {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+  }
+
+  </style> 
 </head>
 <body>
   <div class="controls">
