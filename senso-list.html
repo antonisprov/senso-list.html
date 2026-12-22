@@ -295,8 +295,8 @@
       const raw = document.getElementById("namesInput").value
         .split("\n")
         .map(s => s.trim())
-        .filter(Boolean);
-
+        .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b, "el", { sensitivity: "base", numeric: true }));
       const mid = Math.ceil(raw.length / 2);
       const left = raw.slice(0, mid);
       const right = raw.slice(mid);
