@@ -215,7 +215,7 @@
         page-break-inside: avoid;
       }
     }
-      @media (max-width: 768px) {
+     @media (max-width: 768px) {
     body {
       padding: 12px;
       overflow-x: hidden;
@@ -228,8 +228,18 @@
       max-width: 100% !important;
       min-width: 0 !important;
     }
+    .sheet, .sheet * {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .sheet [style*="grid"],
+    .sheet [class*="grid"],
+    .sheet [class*="cols"],
+    .sheet [class*="columns"] {
+      grid-template-columns: 1fr !important;
+      flex-direction: column !important;
+    }
   }
-
   </style> 
 </head>
 <body>
